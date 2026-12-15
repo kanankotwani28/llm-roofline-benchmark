@@ -1,0 +1,19 @@
+# Primary 24-point validation sweep (see src/llm_roofline/benchmarking/sweep.py for the design).
+experiment_name: primary24
+mode: primary24            # or full_factorial for exploratory sweeps
+backend: pytorch
+models: [Qwen/Qwen2.5-0.5B, Qwen/Qwen2.5-1.5B]
+weight_dtype: fp16
+batch_sizes: [1, 2, 4, 8, 16, 32]
+input_lengths: [512, 1024, 2048, 4096]
+kv_precisions: [fp16, int8, int4]
+output_len: 128
+warmup_runs: 2
+repetitions: 7
+seed: 1234
+kv_group_size: 32
+protocol: controlled       # naive | controlled  (run both to measure variability reduction)
+telemetry_interval_s: 0.2
+calibration_holdout_fraction: 0.4
+results_dir: results
+memory_safety_margin: 0.05

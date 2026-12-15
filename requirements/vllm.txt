@@ -1,0 +1,3 @@
+# vLLM pins its own torch/CUDA build: install in a SEPARATE virtualenv from requirements/pytorch.txt.
+-r base.txt
+vllm

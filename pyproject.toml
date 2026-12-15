@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-roofline-harness"
+version = "0.1.0"
+description = "Roofline-modeled LLM inference harness: analytical decode-throughput prediction, KV-cache quantization and benchmarking methodology"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scipy>=1.11",
+  "pyyaml>=6.0",
+  "pydantic>=2.5",
+  "typer>=0.12",
+  "matplotlib>=3.8",
+  "huggingface_hub>=0.24,<2",
+]
+
+[project.optional-dependencies]
+pytorch = ["torch>=2.3", "transformers>=4.50", "datasets>=2.19", "nvidia-ml-py>=12.535", "seaborn>=0.13", "plotly>=5.20"]
+llamacpp = ["llama-cpp-python"]
+vllm = ["vllm"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+llm-roofline = "llm_roofline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: requires a CUDA device (skipped otherwise)", "slow: slower integration test"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

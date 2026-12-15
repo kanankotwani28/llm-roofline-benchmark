@@ -1,0 +1,12 @@
+model: Qwen/Qwen2.5-0.5B
+kv_precisions: [fp16, int8, int4, kc8v8, kc8v4, kc4v4]
+group_size: 32
+dataset: wikitext-2-raw-v1
+split: test
+mode: quick               # quick = first quick_windows windows ; full = whole test split
+quick_windows: 16
+window: 512
+chunk: 64                 # tokens per cached step; the cache (possibly quantized) is used for every chunk
+max_ppl_degradation_pct: 1.0
+capacity_input_len: 2048
+capacity_output_len: 128

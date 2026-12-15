@@ -1,0 +1,8 @@
+-r base.txt
+# Install torch matching your CUDA first: https://pytorch.org/get-started/locally/
+torch>=2.3
+transformers>=4.50
+datasets>=2.19
+nvidia-ml-py>=12.535
+seaborn>=0.13
+plotly>=5.20

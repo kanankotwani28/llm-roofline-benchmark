@@ -1,0 +1,8 @@
+# Models are looked up on the Hugging Face Hub; architecture is read from config.json, never hardcoded.
+primary:
+  - id: Qwen/Qwen2.5-0.5B
+    revision: null          # null = latest; the resolved commit sha is stored in every result record
+  - id: Qwen/Qwen2.5-1.5B
+    revision: null
+gguf:                       # llama.cpp: convert yourself (see docs/backend_comparison.md)
+  - path: models/qwen2.5-0.5b-f16.gguf

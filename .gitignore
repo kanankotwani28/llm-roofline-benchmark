@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+results/raw/*
+results/telemetry/*
+results/processed/*
+results/figures/*
+!results/*/.gitkeep
+models/
+*.gguf
+.env

@@ -1,0 +1,9 @@
+telemetry:
+  interval_s: 0.2
+throttling:                 # criteria are fixed BEFORE analysing benchmark outcomes
+  max_clock_drop_frac: 0.10
+  power_cap_is_invalid: false
+  max_foreign_procs: 0
+calibration:
+  bandwidth_buffer_mib: 1024
+  gemm_size: 8192

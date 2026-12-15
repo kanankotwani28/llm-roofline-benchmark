@@ -1,0 +1,4 @@
+-r base.txt
+# Prefer building llama.cpp natively (cmake -DGGML_CUDA=ON) for llama-batched-bench; the python bindings are optional.
+llama-cpp-python
+gguf
