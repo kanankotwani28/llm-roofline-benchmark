@@ -42,9 +42,21 @@ Everything GPU-dependent is *Not yet measured*. Full table: [`reports/report.md`
 
 ## Architecture
 
-```
-hardware discovery -> model architecture -> roofline model -> experiment design -> backend adapter
-        -> GPU telemetry -> benchmark execution -> statistics -> validation -> figures + report
+```mermaid
+flowchart TD
+    H[Hardware discovery and calibration] --> R[Roofline model]
+    A[Model config.json] --> R
+    R --> X[Experiment design]
+    X --> B{Backend adapter}
+    B --> P[PyTorch]
+    B --> L[llama.cpp, not executed]
+    B --> V[vLLM, not executed]
+    P --> N[Benchmark runner + NVML telemetry]
+    L --> N
+    V --> N
+    N --> W[(Raw results, append only)]
+    W --> S[Statistics and validation]
+    S --> F[Figures and report]
 ```
 
 Source layout (`src/llm_roofline/`):
